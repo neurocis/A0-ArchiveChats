@@ -171,7 +171,7 @@ const model = {
         <div class="archived-list-inner">
           <h3 class="section-header section-header-collapsible archived-section-header"
               id="archived-section-toggle">
-            Archived
+            Chat Archives
             <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
               <path d="M8 4l8 8-8 8" />
