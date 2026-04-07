@@ -1,0 +1,7 @@
+name: archive_chat
+title: Archive Chat
+description: Archive chats instead of deleting them. Adds an archive button next to each chat and an Archived section in the sidebar.
+version: 1.0.0
+settings_sections: []
+per_project_config: false
+per_agent_config: false

@@ -1,0 +1,154 @@
+<html>
+<head>
+  <script type="module">
+    import { store } from "/plugins/archive_chat/webui/archive-store.js";
+  </script>
+</head>
+<body>
+  <div x-data>
+    <template x-if="$store.archiveChat">
+      <div
+        class="chat-archive-sidebar-anchor"
+        x-create="$store.archiveChat.mountSidebarEnhancer()"
+        x-destroy="$store.archiveChat.cleanupSidebarEnhancer()"
+      ></div>
+    </template>
+  </div>
+
+  <style>
+    .chat-archive-sidebar-anchor {
+      display: none;
+    }
+
+    /* --- Archived section layout (injected between Chats and Tasks) --- */
+    #archived-section {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 0 0 auto;
+      max-height: 30%;
+      margin-top: 0;
+      padding-top: var(--spacing-md);
+      overflow: hidden;
+    }
+
+    /* Flatten wrapper elements for flex chain */
+    #archived-section .archived-list-root,
+    #archived-section .archived-list-inner {
+      display: contents;
+    }
+
+    #archived-section .archived-list-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    #archived-section .archived-list-container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #archived-section .archived-config-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    /* Collapse behavior */
+    #archived-section .collapse:not(.show) {
+      display: none;
+    }
+
+    #archived-section .collapse.show {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Section header arrow rotation */
+    .archived-section-header .arrow-icon {
+      transition: transform 0.2s ease;
+      transform: rotate(90deg);
+    }
+
+    .archived-section-header.collapsed .arrow-icon {
+      transform: rotate(0deg);
+    }
+
+    /* Archived chat container styling (reuses chat-container styles) */
+    .archived-chat-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 40px;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .archived-chat-container:hover {
+      background-color: var(--color-background-hover);
+    }
+
+    /* Hide action buttons on pointer devices until hover */
+    .device-pointer .archived-chat-container .chat-list-action-btn {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0s;
+    }
+
+    .device-pointer .archived-chat-container:hover .chat-list-action-btn {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Touch devices: always show buttons */
+    .device-touch .archived-chat-container .chat-list-action-btn {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      body.device-pointer .archived-chat-container .chat-list-action-btn {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+      }
+    }
+
+    /* Archived section empty message */
+    #archived-section .empty-list-message {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 60px;
+      color: var(--color-secondary);
+      text-align: center;
+      opacity: 0.7;
+      font-style: italic;
+    }
+
+    .light-mode #archived-section .empty-list-message {
+      color: var(--color-secondary-light);
+    }
+  </style>
+</body>
+</html>
